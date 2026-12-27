@@ -1,0 +1,126 @@
+@import 'tailwindcss';
+@import 'lenis/dist/lenis.css';
+
+@theme {
+  --color-ink: #3e0a14;
+  --color-blush: #ffe0e8;
+  --color-pink: #ffb8cb;
+  --color-coral: #ff7050;
+  --color-price: #c4230a;
+  --font-sans: 'Rubik', Tahoma, sans-serif;
+  --font-display: 'Baloo Bhaijaan 2', 'Arial Rounded MT Bold', Tahoma, sans-serif;
+}
+
+@custom-variant wide (@media (width > 820px));
+
+:root {
+  --bg: rgb(255 184 203);
+  --wd: rgb(226 38 84);
+  --ls: -0.03em;
+  --lh: 0.98;
+}
+
+/* Arabic joins its letters, so no tracking and a taller line. */
+:root[dir='rtl'] {
+  --ls: 0em;
+  --lh: 1.28;
+}
+
+@layer base {
+  button {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+  footer :focus-visible {
+    outline-color: var(--color-pink);
+  }
+}
+
+@layer components {
+  .display {
+    font-family: var(--font-display);
+    line-height: var(--lh);
+    letter-spacing: var(--ls);
+    text-wrap: balance;
+  }
+
+  /* `scale`, not `transform`: GSAP owns transform. */
+  .press {
+    transition: scale 0.1s ease-out;
+  }
+  .press:active {
+    scale: 0.95;
+  }
+
+  .shadow-oval {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(62 10 20 / 0.45), rgb(62 10 20 / 0));
+  }
+
+  .hero-word {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    text-align: center;
+    white-space: nowrap;
+    pointer-events: none;
+    color: var(--wd);
+    font-family: var(--font-display);
+    font-size: clamp(130px, 28vw, 390px);
+    line-height: 1.02;
+    letter-spacing: var(--ls);
+  }
+
+  .hero-dish {
+    position: absolute;
+    left: 50%;
+    bottom: 7%;
+    width: calc(var(--u) * var(--w));
+    transform-origin: 50% 90%;
+    pointer-events: none;
+  }
+
+  .stack-slot {
+    position: absolute;
+    left: 50%;
+    cursor: inherit;
+  }
+
+  .hero-foot {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: end;
+    gap: 20px 32px;
+  }
+
+  @media (width <= 820px) {
+    .hero-foot {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+    }
+    .hero-foot > :nth-child(1) {
+      grid-column: 1 / -1;
+      order: 3;
+    }
+    .hero-foot > :nth-child(2) {
+      order: 2;
+    }
+    .hero-foot > :nth-child(3) {
+      order: 1;
+      min-width: 0;
+      text-align: start;
+      align-items: flex-start;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .press {
+    transition: none;
+  }
+}

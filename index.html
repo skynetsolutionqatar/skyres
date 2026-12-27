@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SkyRes: stack your dinner</title>
+  <meta name="description" content="Six kitchens, one delivery. Build your dinner and order it on WhatsApp.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2716%27 fill=%27%233e0a14%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%23ffb8cb%27/%3E%3C/svg%3E">
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body class="m-0 overflow-x-clip bg-white font-sans text-[17px] leading-normal text-ink">
+<main id="top">
+  <!-- Hero: one dish at a time, page colour follows it -->
+  <section id="hero" class="relative z-[2] overflow-x-clip bg-(--bg)">
+    <header class="relative z-[6] mx-auto flex max-w-[1320px] items-center justify-between gap-3 px-5 pt-4">
+      <a href="#top" dir="ltr" class="flex min-h-12 items-center font-display text-[34px] leading-none tracking-[-0.03em] no-underline">skyres</a>
+      <nav aria-label="Main" class="flex items-center gap-1">
+        <a href="#kitchens" data-i18n="kitchens" class="hidden px-3.5 py-3 font-semibold no-underline wide:block">Kitchens</a>
+        <a href="#visit" data-i18n="find" class="hidden px-3.5 py-3 font-semibold no-underline wide:block">Find us</a>
+        <button type="button" id="lang" class="press min-h-12 min-w-12 px-3 font-semibold underline underline-offset-[5px]">عربي</button>
+        <a href="#stack" id="cart" class="press inline-flex min-h-12 items-center gap-2.5 whitespace-nowrap rounded-3xl bg-ink px-[18px] font-semibold text-white no-underline">
+          <span data-i18n="yours" class="hidden wide:inline">Your stack</span><span data-total>QAR 98</span>
+        </a>
+      </nav>
+    </header>
+
+    <div id="stage" role="group" aria-label="Flick for the next kitchen" class="relative h-[clamp(350px,41vw,520px)] cursor-grab touch-pan-y select-none overflow-clip [--u:min(600px,86vw)] [overflow-clip-margin:40px]"></div>
+
+    <div class="hero-foot relative z-[3] mx-auto max-w-[1320px] px-5 pt-3.5 pb-[34px]">
+      <h1 data-i18n="h1" class="display m-0 max-w-[9.5em] text-[clamp(38px,4.4vw,60px)]">Six kitchens, one delivery</h1>
+      <div dir="ltr" class="flex gap-2.5">
+        <button type="button" id="prev" aria-label="Previous dish" class="press grid size-14 place-items-center rounded-full border-3 border-ink">
+          <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <button type="button" id="next" aria-label="Next dish" class="press grid size-14 place-items-center rounded-full border-3 border-ink">
+          <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="flex flex-col items-end text-end">
+        <div id="info" aria-live="polite">
+          <p id="cur-name" class="m-0 font-display text-[27px] leading-[1.15]">Butter chicken</p>
+          <p id="cur-desc" class="mt-0.5 mb-3 max-w-[290px] leading-[1.4]">Charred chicken in tomato, butter and cream</p>
+        </div>
+        <button type="button" id="add" class="press min-h-14 whitespace-nowrap rounded-[28px] bg-ink px-[26px] font-semibold text-white">Stack it, QAR 52</button>
+      </div>
+    </div>
+
+    <svg aria-hidden="true" viewBox="0 0 1600 162" preserveAspectRatio="xMidYMin slice" class="pointer-events-none absolute top-[calc(100%-2px)] left-0 aspect-[1600/162] h-auto w-full min-w-[1200px]">
+      <path class="fill-(--bg)" d="M1600 0V22V84A27.0 27.0 0 0 1 1546 84V22A18.0 18.0 0 0 0 1510 22V36A27.0 27.0 0 0 1 1456 36V22A13.0 13.0 0 0 0 1430 22V48A22.0 22.0 0 0 1 1386 48V22A13.0 13.0 0 0 0 1360 22V36A27.0 27.0 0 0 1 1306 36V22A18.0 18.0 0 0 0 1270 22V84A39.0 39.0 0 0 1 1192 84V22A18.0 18.0 0 0 0 1156 22V114A39.0 39.0 0 0 1 1078 114V22A18.0 18.0 0 0 0 1042 22V36A27.0 27.0 0 0 1 988 36V22A18.0 18.0 0 0 0 952 22V36A39.0 39.0 0 0 1 874 36V22A13.0 13.0 0 0 0 848 22V84A33.0 33.0 0 0 1 782 84V22A24.0 24.0 0 0 0 734 22V36A39.0 39.0 0 0 1 656 36V22A18.0 18.0 0 0 0 620 22V36A33.0 33.0 0 0 1 554 36V22A13.0 13.0 0 0 0 528 22V84A39.0 39.0 0 0 1 450 84V22A24.0 24.0 0 0 0 402 22V36A22.0 22.0 0 0 1 358 36V22A24.0 24.0 0 0 0 310 22V36A33.0 33.0 0 0 1 244 36V22A13.0 13.0 0 0 0 218 22V114A39.0 39.0 0 0 1 140 114V22A24.0 24.0 0 0 0 92 22V48A27.0 27.0 0 0 1 38 48V22A24.0 24.0 0 0 0 -10 22V0Z"/>
+    </svg>
+  </section>
+
+  <!-- Kitchens -->
+  <section id="kitchens" class="relative flex flex-wrap bg-white">
+    <div class="relative min-h-[620px] flex-[1_1_min(440px,100%)] overflow-hidden">
+      <img id="photo" src="/img/table.jpg" data-i18n-alt="photo" alt="Table covered with curry, dumplings, pizza, tacos, hummus and sushi" class="absolute -top-[6%] left-0 h-[112%] w-full object-cover object-[50%_62%]">
+    </div>
+    <div class="min-w-0 flex-[1.15_1_min(440px,100%)] px-[clamp(20px,5vw,76px)] pt-[clamp(150px,13vw,200px)] max-[879px]:pt-14 pb-[clamp(56px,6vw,84px)]">
+      <h2 data-i18n="h2" data-reveal class="display m-0 text-[clamp(42px,5.2vw,72px)]">Nobody has to agree on dinner</h2>
+      <p data-i18n="p2" data-reveal class="mt-[18px] mb-[26px] max-w-[480px] text-[19px] text-pretty">Every kitchen cooks its own dish at the same time. The rider brings all of it together.</p>
+      <ul id="kitchen-list" class="m-0 list-none p-0"></ul>
+    </div>
+  </section>
+
+  <!-- Stack your dinner -->
+  <section id="stack" class="relative overflow-clip bg-blush">
+    <div class="mx-auto max-w-[1240px] px-5 pt-[clamp(60px,7vw,92px)] pb-[clamp(64px,7vw,96px)]">
+      <div class="flex flex-wrap items-center gap-x-12 gap-y-6">
+        <div class="min-w-0 flex-[1_1_min(400px,100%)]">
+          <h2 data-i18n="h3" data-reveal class="display m-0 text-[clamp(52px,7.4vw,104px)]">Stack your dinner</h2>
+          <p data-i18n="p3" data-reveal class="mt-[18px] mb-0 max-w-[430px] text-[19px] text-pretty">Tap a dish or throw it at the plate. Tap one in the stack to take it off. Give it a wobble, too.</p>
+          <div aria-live="polite" class="mt-[26px]">
+            <p data-total class="m-0 whitespace-nowrap font-display text-[clamp(60px,7.4vw,100px)] leading-none text-price">QAR 98</p>
+            <p id="summary" class="mt-1.5 mb-0 min-h-[52px] max-w-[430px] font-semibold"></p>
+          </div>
+          <div id="order" class="mt-4 flex flex-wrap items-center gap-x-[18px] gap-y-2.5">
+            <a id="send" data-i18n="send" target="_blank" rel="noopener" href="https://wa.me/" class="press inline-flex min-h-[60px] items-center rounded-[30px] bg-ink px-[30px] font-semibold text-white no-underline">Order on WhatsApp</a>
+            <span data-i18n="note" class="max-w-[210px] text-[15px] leading-[1.35]">Opens WhatsApp with your order written out.</span>
+          </div>
+        </div>
+        <div id="tower" class="relative h-[clamp(470px,50vw,640px)] min-w-0 flex-[1_1_min(480px,100%)] cursor-grab touch-pan-y select-none">
+          <div aria-hidden="true" class="shadow-oval right-[6%] -bottom-3.5 left-[6%] h-[62px]"></div>
+          <img src="/img/plate.webp" alt="" draggable="false" class="absolute bottom-0 left-1/2 w-[min(560px,100%)] -translate-x-1/2">
+        </div>
+      </div>
+      <div id="rail" class="mt-11 grid grid-cols-[repeat(auto-fit,minmax(min(160px,45%),1fr))] gap-3"></div>
+    </div>
+  </section>
+</main>
+
+<footer id="visit" class="relative overflow-hidden bg-ink text-pink">
+  <div class="mx-auto max-w-[1240px] px-5 pt-16 pb-[30px]">
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(min(230px,100%),1fr))] gap-x-10 gap-y-[26px]">
+      <div><h2 data-i18n="f1" class="m-0 mb-1 text-lg font-semibold text-white">Kitchen</h2><p data-i18n="g1" class="m-0">[YOUR ADDRESS]</p></div>
+      <div><h2 data-i18n="f2" class="m-0 mb-1 text-lg font-semibold text-white">Delivery hours</h2><p data-i18n="g2" class="m-0">[YOUR HOURS]</p></div>
+      <div><h2 data-i18n="f3" class="m-0 mb-1 text-lg font-semibold text-white">Phone and WhatsApp</h2><p data-i18n="g3" class="m-0">[YOUR NUMBER]</p></div>
+    </div>
+    <p id="wordmark" aria-hidden="true" dir="ltr" class="mt-[26px] mb-0 text-center font-display text-[clamp(110px,32vw,420px)] leading-[0.95] tracking-[-0.05em] text-coral">skyres</p>
+  </div>
+</footer>
+</body>
+</html>
