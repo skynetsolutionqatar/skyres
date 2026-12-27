@@ -15,7 +15,7 @@
 
 :root {
   --bg: rgb(255 184 203);
-  --wd: rgb(226 38 84);
+  --wd: rgb(196 20 66);
   --ls: -0.03em;
   --lh: 0.98;
 }
@@ -71,7 +71,7 @@
     pointer-events: none;
     color: var(--wd);
     font-family: var(--font-display);
-    font-size: clamp(130px, 28vw, 390px);
+    font-size: clamp(130px, 18vw, 230px);
     line-height: 1.02;
     letter-spacing: var(--ls);
   }
@@ -113,8 +113,6 @@
     .hero-foot > :nth-child(3) {
       order: 1;
       min-width: 0;
-      text-align: start;
-      align-items: flex-start;
     }
   }
 }

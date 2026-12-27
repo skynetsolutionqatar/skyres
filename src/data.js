@@ -3,8 +3,8 @@ export const WHATSAPP_NUMBER = '';
 
 // w: hero width, tw: width on the plate, up: height it adds to the stack, ar: image ratio.
 export const DISHES = [
-  { key: 'grill', price: 82, w: 1.04, tw: 0.6, up: 60, ar: 2.79, bg: [190, 220, 110], wd: [88, 124, 18] },
-  { key: 'butter', price: 52, w: 0.94, tw: 0.52, up: 116, ar: 1.408, bg: [255, 184, 203], wd: [226, 38, 84] },
+  { key: 'grill', price: 82, w: 1.04, tw: 0.6, up: 60, ar: 2.79, bg: [190, 220, 110], wd: [66, 98, 10] },
+  { key: 'butter', price: 52, w: 0.94, tw: 0.52, up: 116, ar: 1.408, bg: [255, 184, 203], wd: [196, 20, 66] },
   { key: 'bao', price: 42, w: 0.64, tw: 0.41, up: 126, ar: 1.1, bg: [255, 112, 80], wd: [156, 22, 4] },
   { key: 'tacos', price: 46, w: 0.98, tw: 0.52, up: 88, ar: 1.486, bg: [205, 185, 247], wd: [104, 52, 206] },
   { key: 'sushi', price: 48, w: 1.02, tw: 0.52, up: 66, ar: 2.06, bg: [150, 224, 198], wd: [8, 112, 82] },
